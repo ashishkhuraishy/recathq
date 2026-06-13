@@ -30,7 +30,7 @@ export function BeforeAfter() {
           <Reveal delay={90}>
             <Panel
               variant="after"
-              heading="With Squared"
+              heading="With Recat"
               tag="One tap, synced"
               steps={afterSteps}
               tallyLabel="Per client, every month"

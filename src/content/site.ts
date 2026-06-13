@@ -20,7 +20,7 @@ export const beforeSteps = [
 ]
 
 export const afterSteps = [
-  'Squared finds what’s missing automatically',
+  'Recat finds what’s missing automatically',
   'Client gets one clean link, no login needed',
   'They answer from their phone in a tap',
   'Receipts upload from the same screen',
@@ -31,11 +31,11 @@ export const afterSteps = [
 export const howItWorks = [
   {
     title: 'Connect the ledger',
-    body: 'Link a client’s QuickBooks or Xero in two clicks. Squared reads what’s uncategorized, unpaid, or missing a receipt. No setup spreadsheet required.',
+    body: 'Link a client’s QuickBooks or Xero in two clicks. Recat reads what’s uncategorized, unpaid, or missing a receipt. No setup spreadsheet required.',
     note: 'secure, read-only until you approve writes',
   },
   {
-    title: 'Squared asks the questions',
+    title: 'Recat asks the questions',
     body: 'Each open item becomes a plain-English question. Your client gets one magic link with no password and no app to download, then answers from their phone.',
     note: 'reminders go out automatically',
   },
@@ -50,17 +50,17 @@ export const valueProps = [
   {
     icon: 'link',
     title: 'One link, no logins',
-    body: 'Clients hate portals and passwords. Squared sends a single secure link they can answer in under a minute. That’s exactly why they actually answer.',
+    body: 'Clients hate portals and passwords. Recat sends a single secure link they can answer in under a minute. That’s exactly why they actually answer.',
   },
   {
     icon: 'layers',
     title: 'Everything in one place',
-    body: 'Stop stitching together a categorization tool, a receipt app, and an email chain. Squared replaces the whole patchwork, along with the stack of subscriptions it cost you.',
+    body: 'Stop stitching together a categorization tool, a receipt app, and an email chain. Recat replaces the whole patchwork, along with the stack of subscriptions it cost you.',
   },
   {
     icon: 'trending',
     title: 'One price, even for cleanup',
-    body: 'Catch-up jobs are where the hours hide. Squared handles months of backlog without punishing you with back-dated per-transaction fees.',
+    body: 'Catch-up jobs are where the hours hide. Recat handles months of backlog without punishing you with back-dated per-transaction fees.',
   },
 ] as const
 

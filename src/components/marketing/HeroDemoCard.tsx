@@ -54,11 +54,12 @@ export function HeroDemoCard() {
           <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full bg-ink font-display text-[0.85rem] font-bold text-white">
             M
           </span>
-          <span className="min-w-0 text-[0.9rem] leading-tight">
-            <b className="font-semibold">3 quick questions</b>
-            <br />
-            <span className="text-[0.8rem] text-muted">
-              from your bookkeeper, Dana
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-[0.9rem] font-semibold">
+              3 quick questions
+            </span>
+            <span className="block truncate text-[0.8rem] text-muted">
+              Dana, your bookkeeper
             </span>
           </span>
           <span className="ml-auto flex flex-none items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper-2 px-2.5 py-1 text-[0.72rem] font-semibold text-muted">

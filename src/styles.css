@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   SQUARED — design tokens (single source of truth)
+   RECAT — design tokens (single source of truth)
    Change a value here and it propagates everywhere.
    Tailwind v4 turns each token into a utility:
      --color-gold      -> bg-gold / text-gold / border-gold

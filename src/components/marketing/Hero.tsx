@@ -18,7 +18,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-[46ch] text-[1.12rem] leading-[1.6] text-muted">
-            Squared turns every uncategorized transaction and missing receipt
+            Recat turns every uncategorized transaction and missing receipt
             into a <strong className="font-semibold text-ink">one-tap question</strong>{' '}
             your client answers from their phone. No login, no spreadsheet, no
             reminder you have to send yourself. Answers sync straight back

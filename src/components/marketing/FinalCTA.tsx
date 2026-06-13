@@ -21,7 +21,7 @@ export function FinalCTA() {
         <p className="mt-5 text-[0.92rem] text-muted">
           Rather just chat?{' '}
           <a
-            href="mailto:hello@squared.app?subject=I'm%20interested%20in%20Squared"
+            href="mailto:hello@recathq.com?subject=I'm%20interested%20in%20Recat"
             className="font-semibold text-ink [border-bottom:2px_solid_var(--color-gold)] pb-px"
           >
             Email me directly →

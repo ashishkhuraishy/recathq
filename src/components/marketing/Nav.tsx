@@ -22,7 +22,7 @@ export function Nav() {
       )}
     >
       <div className="container-page flex h-[68px] items-center justify-between">
-        <a href="#top" aria-label="Squared home">
+        <a href="#top" aria-label="Recat home">
           <Brand />
         </a>
         <nav className="flex items-center gap-1.5">

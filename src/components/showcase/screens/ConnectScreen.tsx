@@ -13,7 +13,7 @@ export function ConnectScreen() {
             Let’s connect your first client
           </h1>
           <p className="mb-6 text-[1rem] text-muted">
-            Squared reads the uncategorized transactions, missing receipts, and
+            Recat reads the uncategorized transactions, missing receipts, and
             open questions straight from their books, so you never build a
             chase spreadsheet again.
           </p>
@@ -22,7 +22,7 @@ export function ConnectScreen() {
             <ConnectOption ledger="xero" label="Connect Xero" />
           </div>
           <p className="mt-5 text-[0.8rem] text-muted-2">
-            🔒 Read-only access. Squared never writes to the ledger until you
+            🔒 Read-only access. Recat never writes to the ledger until you
             approve each change.
           </p>
         </div>
@@ -43,8 +43,8 @@ function ConnectOption({
       <span
         className={
           ledger === 'qbo'
-            ? 'h-[18px] w-[18px] rounded-[5px] bg-green'
-            : 'h-[18px] w-[18px] rounded-full bg-blue'
+            ? 'h-[18px] w-[18px] flex-none rounded-full bg-green'
+            : 'h-[18px] w-[18px] flex-none rounded-full bg-blue'
         }
       />
       {label}

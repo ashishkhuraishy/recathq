@@ -48,7 +48,7 @@ export function ClientsScreen() {
           <span className="text-[0.8rem] text-muted">Updated just now</span>
         </div>
         <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] border-collapse">
+        <table className="w-full min-w-[640px] border-collapse">
           <thead>
             <tr>
               {['Client', 'Ledger', 'Status', 'Open', ''].map((h, i) => (
@@ -65,7 +65,7 @@ export function ClientsScreen() {
             {clients.map((c) => (
               <tr key={c.name} className="transition-colors hover:bg-paper">
                 <td className="border-t border-line-2 px-4 py-3.5">
-                  <div className="flex items-center gap-2.5 font-semibold">
+                  <div className="flex items-center gap-2.5 whitespace-nowrap font-semibold">
                     <span
                       className="grid h-8 w-8 flex-none place-items-center rounded-[9px] font-display text-[0.8rem] font-bold text-white"
                       style={{ background: c.color }}
@@ -80,8 +80,8 @@ export function ClientsScreen() {
                     <span
                       className={
                         c.ledger === 'qbo'
-                          ? 'h-[11px] w-[11px] rounded-[3px] bg-green'
-                          : 'h-[11px] w-[11px] rounded-full bg-blue'
+                          ? 'h-[11px] w-[11px] flex-none rounded-[3px] bg-green'
+                          : 'h-[11px] w-[11px] flex-none rounded-full bg-blue'
                       }
                     />
                     {c.ledger === 'qbo' ? 'QuickBooks' : 'Xero'}
@@ -96,7 +96,7 @@ export function ClientsScreen() {
                   {c.open}
                 </td>
                 <td className="border-t border-line-2 px-4 py-3.5 text-right">
-                  <span className="text-[0.84rem] font-semibold text-gold-ink">
+                  <span className="whitespace-nowrap text-[0.84rem] font-semibold text-gold-ink">
                     Open →
                   </span>
                 </td>

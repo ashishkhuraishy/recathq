@@ -29,7 +29,7 @@ export function Pill({ tone = 'muted', dot, className, children }: PillProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.78rem] font-semibold',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.78rem] font-semibold',
         tones[tone],
         className,
       )}

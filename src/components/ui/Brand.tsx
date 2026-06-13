@@ -8,7 +8,7 @@ type BrandMarkProps = {
   className?: string
 }
 
-/** The Squared glyph: a ledger square with a gold pip and a green check. */
+/** The Recat glyph: a ledger square with a gold pip and a green check. */
 export function BrandMark({
   size = 30,
   variant = 'dark',
@@ -46,7 +46,7 @@ type BrandProps = {
   textSize?: string
 }
 
-/** Glyph + "Squared" wordmark. */
+/** Glyph + "Recat" wordmark. */
 export function Brand({
   size = 30,
   variant = 'dark',
@@ -63,7 +63,7 @@ export function Brand({
       style={{ fontSize: textSize }}
     >
       <BrandMark size={size} variant={variant} />
-      Squared
+      Recat
     </span>
   )
 }

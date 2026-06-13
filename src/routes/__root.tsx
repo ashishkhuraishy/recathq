@@ -5,9 +5,9 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import appCss from '../styles.css?url'
 
 const TITLE =
-  'Squared: Stop chasing clients for the answers your books are missing'
+  'Recat: Stop chasing clients for the answers your books are missing'
 const DESCRIPTION =
-  'Squared turns every uncategorized transaction and missing receipt into a one-tap question your client answers from their phone, synced straight to QuickBooks and Xero.'
+  'Recat turns every uncategorized transaction and missing receipt into a one-tap question your client answers from their phone, synced straight to QuickBooks and Xero.'
 
 export const Route = createRootRoute({
   head: () => ({

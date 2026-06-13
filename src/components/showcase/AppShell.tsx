@@ -19,7 +19,7 @@ export function AppShell({ clientCount, children }: AppShellProps) {
       <aside className="flex flex-row items-center gap-1 overflow-auto border-b border-line bg-surface px-3 py-3 md:flex-col md:items-stretch md:border-b-0 md:border-r md:px-3.5 md:py-4">
         <div className="flex items-center gap-2 px-1 pb-0 font-display text-[1.2rem] font-extrabold tracking-[-0.03em] md:pb-4">
           <BrandMark size={26} />
-          <span className="hidden md:inline">Squared</span>
+          <span className="hidden md:inline">Recat</span>
         </div>
 
         <NavItem icon={<LayoutGrid />} label="Clients" active count={clientCount} />
