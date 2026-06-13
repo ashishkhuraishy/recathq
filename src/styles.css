@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SQUARED — design tokens (single source of truth)
+   Change a value here and it propagates everywhere.
+   Tailwind v4 turns each token into a utility:
+     --color-gold      -> bg-gold / text-gold / border-gold
+     --font-display    -> font-display
+     --shadow-float    -> shadow-float
+   ============================================================ */
+@theme {
+  /* — color: ink & paper — */
+  --color-ink: #161e2e;          /* deep ink navy — primary text & dark surfaces */
+  --color-ink-soft: #2a3346;
+  --color-paper: #fbfaf6;        /* warm, cool-leaning paper — page base */
+  --color-paper-2: #f3f0e8;      /* deeper paper for bands */
+  --color-surface: #ffffff;      /* cards */
+  --color-line: #e7e2d6;         /* hairline */
+  --color-line-2: #efebe0;       /* fainter hairline (tables) */
+  --color-muted: #6a7180;        /* secondary text */
+  --color-muted-2: #9aa0ab;      /* tertiary text */
+
+  /* — accents — */
+  --color-gold: #f3a93c;         /* open / flagged question */
+  --color-gold-soft: #fbeacb;
+  --color-gold-ink: #7a4e12;
+  --color-green: #1e9e6a;        /* resolved / answered / synced */
+  --color-green-soft: #dbf1e6;
+  --color-green-ink: #0e5f40;
+  --color-blue: #3b6fe0;         /* Xero / secondary connector */
+  --color-blue-soft: #e2eafb;
+
+  /* — typography — */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* — radii — */
+  --radius-xs: 8px;
+  --radius-sm: 11px;
+  --radius-md: 16px;
+  --radius-lg: 18px;
+
+  /* — shadows — */
+  --shadow-soft: 0 1px 2px rgba(22, 30, 46, 0.05), 0 2px 6px rgba(22, 30, 46, 0.04);
+  --shadow-lift: 0 8px 24px -8px rgba(22, 30, 46, 0.18), 0 2px 8px rgba(22, 30, 46, 0.06);
+  --shadow-float: 0 30px 60px -22px rgba(22, 30, 46, 0.3), 0 8px 22px -12px rgba(22, 30, 46, 0.18);
+  --shadow-gold: 0 8px 20px -8px rgba(243, 169, 60, 0.7);
+  --shadow-green: 0 10px 20px -8px rgba(30, 158, 106, 0.6);
+
+  /* — motion — */
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* — animations — */
+  --animate-pulse-ring: pulse-ring 1.6s infinite;
+  --animate-pop: pop 0.4s var(--ease-out-soft);
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(243, 169, 60, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(243, 169, 60, 0); }
+}
+@keyframes pop {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   Base layer
+   ============================================================ */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* clip (not hidden) kills stray horizontal overflow from decorative
+       bleed without creating a scroll container that breaks sticky nav */
+    overflow-x: clip;
+  }
+
+  html, body, #app { min-height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 16.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    /* faint paper grain for warmth/depth */
+    background-image:
+      radial-gradient(rgba(22, 30, 46, 0.018) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+  }
+
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-gold-ink);
+  }
+}
+
+/* ============================================================
+   Reusable utilities / components
+   ============================================================ */
+@layer components {
+  /* tabular monospace numerals — used for amounts/dates like a ledger */
+  .nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* page width container */
+  .container-page {
+    width: min(1140px, 92vw);
+    margin-inline: auto;
+  }
+
+  /* hand-drawn gold marker highlight behind inline text */
+  .marker {
+    position: relative;
+    white-space: nowrap;
+  }
+  .marker::after {
+    content: "";
+    position: absolute;
+    left: -0.06em;
+    right: -0.06em;
+    bottom: 0.07em;
+    height: 0.34em;
+    background: var(--color-gold);
+    opacity: 0.32;
+    z-index: -1;
+    border-radius: 3px;
+    transform: rotate(-0.6deg);
+  }
+
+  /* scroll reveal — toggled by the Reveal component */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+  }
+  .reveal[data-in="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

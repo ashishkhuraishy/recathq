@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Squared — Stop chasing clients for the answers your books are missing</title>
+<meta name="description" content="Squared turns every uncategorized transaction and missing receipt into a one-tap question your client answers from their phone — synced straight to QuickBooks and Xero." />
+
+<!-- ============================================================
+     CONFIG — wire your waitlist here.
+     Easiest path: create a free form at https://formspree.io or
+     https://tally.so, paste the endpoint URL below, and the form
+     will start collecting real emails. Until then it shows a
+     friendly success state and points people to your email.
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#161E2E;          /* deep ink navy */
+    --ink-soft:#2A3346;
+    --paper:#FBFAF6;        /* warm, cool-leaning paper */
+    --paper-2:#F3F0E8;      /* slightly deeper paper for bands */
+    --surface:#FFFFFF;
+    --line:#E7E2D6;         /* hairline */
+    --muted:#6A7180;        /* secondary text */
+    --muted-2:#9AA0AB;
+    --gold:#F3A93C;         /* open / flagged question */
+    --gold-soft:#FBEACB;
+    --gold-ink:#7A4E12;
+    --green:#1E9E6A;        /* resolved / answered */
+    --green-soft:#DBF1E6;
+    --green-ink:#0E5F40;
+    --radius:18px;
+    --radius-sm:11px;
+    --shadow-sm:0 1px 2px rgba(22,30,46,.05), 0 2px 6px rgba(22,30,46,.04);
+    --shadow-md:0 8px 24px -8px rgba(22,30,46,.18), 0 2px 8px rgba(22,30,46,.06);
+    --shadow-lg:0 30px 60px -22px rgba(22,30,46,.30), 0 8px 22px -12px rgba(22,30,46,.18);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    font-size:16.5px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold-soft);color:var(--gold-ink)}
+
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.04}
+  .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,92vw);margin-inline:auto}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-weight:600;font-size:.97rem;
+    padding:.82rem 1.25rem;border-radius:999px;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .18s var(--ease), box-shadow .25s var(--ease), background .2s, border-color .2s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 8px 20px -8px rgba(243,169,60,.7)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(243,169,60,.85)}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:color-mix(in srgb, var(--paper) 82%, transparent);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, background .3s;
+  }
+  header.nav.scrolled{border-bottom-color:var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.32rem;letter-spacing:-.03em}
+  .brand .glyph{
+    width:30px;height:30px;border-radius:9px;flex:none;
+    background:var(--ink);position:relative;box-shadow:var(--shadow-sm);
+  }
+  .brand .glyph::before,.brand .glyph::after{
+    content:"";position:absolute;background:var(--gold);border-radius:2px;
+  }
+  .brand .glyph::before{left:7px;top:13px;width:6px;height:6px;background:var(--gold)}
+  .brand .glyph::after{left:14px;top:9px;width:9px;height:9px;background:var(--green);
+    clip-path:polygon(13% 52%, 0 66%, 40% 100%, 100% 16%, 86% 4%, 38% 70%);}
+  .nav-cta{display:flex;align-items:center;gap:.4rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(2.6rem,6vw,5rem) 0 clamp(3rem,6vw,5.5rem)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,4vw,3.4rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.78rem;font-weight:600;letter-spacing:.02em;
+    color:var(--gold-ink);background:var(--gold-soft);
+    padding:.34rem .7rem .34rem .55rem;border-radius:999px;margin-bottom:1.4rem;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(243,169,60,.2)}
+  h1.hero-title{font-size:clamp(2.35rem,5.2vw,4rem);font-weight:700;max-width:13ch}
+  h1.hero-title .hl{position:relative;white-space:nowrap}
+  h1.hero-title .hl::after{
+    content:"";position:absolute;left:-.06em;right:-.06em;bottom:.07em;height:.34em;
+    background:var(--gold);opacity:.32;z-index:-1;border-radius:3px;transform:rotate(-.6deg);
+  }
+  .hero-sub{margin-top:1.5rem;font-size:1.12rem;color:var(--muted);max-width:46ch;line-height:1.6}
+  .hero-sub strong{color:var(--ink);font-weight:600}
+
+  .signup{margin-top:2rem;max-width:460px}
+  form.capture{display:flex;gap:.5rem;background:var(--surface);padding:.45rem;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm)}
+  form.capture input{
+    flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:.98rem;
+    padding:.5rem .9rem;color:var(--ink);min-width:0;
+  }
+  form.capture input::placeholder{color:var(--muted-2)}
+  .micro{margin-top:.85rem;font-size:.84rem;color:var(--muted);display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+  .micro b{color:var(--ink);font-weight:600}
+  .sep{width:4px;height:4px;border-radius:50%;background:var(--muted-2);display:inline-block}
+  .form-success{
+    display:none;align-items:center;gap:.7rem;background:var(--green-soft);
+    color:var(--green-ink);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);
+    padding:.95rem 1.15rem;border-radius:var(--radius-sm);font-weight:500;font-size:.96rem;
+  }
+  .form-success.show{display:flex;animation:pop .4s var(--ease)}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* ---------- hero demo card ---------- */
+  .demo-stage{position:relative}
+  .demo-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-lg);overflow:hidden;position:relative;z-index:2;
+  }
+  .demo-head{display:flex;align-items:center;gap:.7rem;padding:.95rem 1.15rem;border-bottom:1px solid var(--line);background:linear-gradient(var(--surface),var(--paper))}
+  .ava{width:34px;height:34px;border-radius:50%;flex:none;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;font-family:'Bricolage Grotesque'}
+  .demo-head .who{font-size:.9rem;line-height:1.25}
+  .demo-head .who b{font-weight:600}
+  .demo-head .who span{color:var(--muted);font-size:.8rem}
+  .linkchip{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--paper-2);border:1px solid var(--line);padding:.28rem .55rem;border-radius:999px;display:flex;align-items:center;gap:.35rem}
+  .linkchip svg{width:12px;height:12px}
+
+  .demo-body{padding:.55rem .75rem .35rem}
+  .q-row{
+    display:grid;grid-template-columns:1fr auto;gap:.4rem .8rem;align-items:center;
+    padding:.8rem .7rem;border-radius:var(--radius-sm);margin:.35rem 0;
+    border:1px solid transparent;transition:background .4s var(--ease),border-color .4s var(--ease);
+  }
+  .q-row .meta{display:flex;align-items:baseline;gap:.6rem;grid-column:1/2}
+  .q-row .merchant{font-weight:600;font-size:.95rem}
+  .q-row .amt{font-size:.82rem;color:var(--muted)}
+  .q-row .date{font-size:.74rem;color:var(--muted-2)}
+  .q-row .ask{grid-column:1/2;font-size:.85rem;color:var(--muted);margin-top:.15rem}
+  .q-row .state{grid-column:2/3;grid-row:1/3;align-self:center}
+
+  .flag{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);padding:.32rem .6rem;border-radius:999px}
+  .flag .pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(243,169,60,.55)}50%{box-shadow:0 0 0 5px rgba(243,169,60,0)}}
+
+  .answer{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:600;color:var(--green-ink);background:var(--green-soft);padding:.32rem .6rem;border-radius:999px;opacity:0;transform:scale(.8);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  .answer svg{width:13px;height:13px}
+
+  /* resolved state */
+  .q-row.resolved{background:color-mix(in srgb,var(--green-soft) 55%,transparent)}
+  .q-row.resolved .flag{display:none}
+  .q-row.resolved .answer{opacity:1;transform:scale(1)}
+  .q-row.resolved .ask{color:var(--ink);font-weight:500}
+  .q-row.resolved .ask::before{content:"“";color:var(--green-ink)}
+  .q-row.resolved .ask::after{content:"”";color:var(--green-ink)}
+
+  .demo-foot{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.15rem;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+  .sync-badge{display:inline-flex;align-items:center;gap:.45rem;margin-left:auto;font-weight:600;color:var(--green-ink);opacity:.35;transition:opacity .5s var(--ease)}
+  .sync-badge.on{opacity:1}
+  .sync-badge svg{width:15px;height:15px}
+  .qbo{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;color:var(--ink)}
+  .qbo .pip{width:14px;height:14px;border-radius:4px;background:var(--green)}
+
+  /* floating accents behind card */
+  .blob{position:absolute;border-radius:40%;filter:blur(36px);z-index:1;opacity:.5}
+  .blob.a{width:230px;height:230px;background:var(--gold-soft);top:-40px;right:-30px}
+  .blob.b{width:200px;height:200px;background:var(--green-soft);bottom:-50px;left:-40px}
+
+  /* ---------- logo strip ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .strip-inner{display:flex;align-items:center;gap:1.4rem;padding:1.1rem 0;flex-wrap:wrap;justify-content:center}
+  .strip span{font-size:.82rem;color:var(--muted);font-weight:500}
+  .strip .tools{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:center}
+  .tool{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.05rem;color:var(--ink-soft);opacity:.62}
+
+  /* ---------- section scaffolding ---------- */
+  section.band{padding:clamp(3.4rem,7vw,6rem) 0}
+  .lead{max-width:62ch}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+  h2.sec{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;margin-top:.7rem;max-width:18ch}
+  .sec-sub{margin-top:1rem;font-size:1.08rem;color:var(--muted);max-width:54ch}
+
+  /* before / after */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.6rem}
+  .panel{border-radius:var(--radius);padding:1.6rem 1.55rem;border:1px solid var(--line)}
+  .panel.before{background:var(--surface)}
+  .panel.after{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel h3{font-size:1.18rem;font-weight:600;display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem}
+  .panel.before h3 .tag{font-family:'Inter';font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--paper-2);padding:.2rem .5rem;border-radius:6px}
+  .panel.after h3 .tag{font-family:'Inter';font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:.2rem .5rem;border-radius:6px}
+  .steps-list{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+  .steps-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;line-height:1.45}
+  .steps-list .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:.72rem;font-weight:700;margin-top:.05rem}
+  .before .ic{background:var(--paper-2);color:var(--muted)}
+  .after .ic{background:rgba(255,255,255,.12);color:#fff}
+  .panel.before .muted-li{color:var(--muted)}
+  .panel.after .muted-li{color:rgba(255,255,255,.72)}
+  .tally{margin-top:1.3rem;padding-top:1.1rem;border-top:1px dashed var(--line);font-size:.86rem;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+  .after .tally{border-top-color:rgba(255,255,255,.18)}
+  .tally .big{font-family:'Bricolage Grotesque';font-size:1.5rem;font-weight:700}
+  .before .tally .big{color:var(--ink)}
+  .after .tally .big{color:var(--gold)}
+
+  /* how it works */
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.8rem;counter-reset:step}
+  .stepcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem 1.5rem;position:relative;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .stepcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .stepcard .num{counter-increment:step;font-family:'JetBrains Mono';font-weight:700;font-size:.82rem;color:var(--gold-ink);background:var(--gold-soft);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:1.1rem}
+  .stepcard .num::before{content:counter(step,decimal-leading-zero)}
+  .stepcard h3{font-size:1.16rem;font-weight:600;margin-bottom:.5rem}
+  .stepcard p{font-size:.95rem;color:var(--muted);line-height:1.5}
+  .stepcard .conn{font-family:'JetBrains Mono';font-size:.78rem;color:var(--muted-2);margin-top:.9rem}
+
+  /* value props */
+  .props{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.8rem}
+  .prop{padding:.4rem .2rem}
+  .prop .pic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--paper-2);border:1px solid var(--line);margin-bottom:1rem}
+  .prop .pic svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.7}
+  .prop h3{font-size:1.08rem;font-weight:600;margin-bottom:.4rem}
+  .prop p{font-size:.94rem;color:var(--muted);line-height:1.5}
+
+  /* founder note */
+  .note{background:var(--ink);color:#fff;border-radius:var(--radius);padding:clamp(2rem,4vw,3rem);position:relative;overflow:hidden}
+  .note::after{content:"";position:absolute;inset:auto -60px -80px auto;width:260px;height:260px;background:radial-gradient(circle,rgba(243,169,60,.25),transparent 65%)}
+  .note .q{font-family:'Bricolage Grotesque';font-weight:600;font-size:clamp(1.3rem,2.6vw,1.85rem);line-height:1.3;max-width:30ch;position:relative;z-index:2}
+  .note .q .gold{color:var(--gold)}
+  .note .by{margin-top:1.5rem;font-size:.92rem;color:rgba(255,255,255,.7);position:relative;z-index:2}
+
+  /* final cta */
+  .final{text-align:center;padding:clamp(3.4rem,7vw,6rem) 0}
+  .final h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:700;max-width:20ch;margin-inline:auto}
+  .final p{margin-top:1rem;color:var(--muted);font-size:1.08rem;max-width:48ch;margin-inline:auto}
+  .final .signup{margin-inline:auto;margin-top:2rem}
+  .final form.capture{margin-inline:auto}
+  .or{margin-top:1.3rem;font-size:.92rem;color:var(--muted)}
+  .or a{font-weight:600;color:var(--ink);border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+  /* footer */
+  footer.foot{border-top:1px solid var(--line);padding:2.2rem 0;background:var(--paper-2)}
+  .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+  .foot-inner .brand{font-size:1.1rem}
+  .foot-inner .brand .glyph{width:24px;height:24px}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:2.6rem}
+    .demo-stage{max-width:440px;margin-inline:auto;width:100%}
+    .compare{grid-template-columns:1fr}
+    .how{grid-template-columns:1fr}
+    .props{grid-template-columns:1fr;gap:1.6rem}
+    h1.hero-title{max-width:18ch}
+  }
+  @media (max-width:560px){
+    .nav-cta .btn-ghost{display:none}
+    form.capture{flex-direction:column;border-radius:var(--radius-sm);padding:.6rem}
+    form.capture .btn{justify-content:center}
+    form.capture input{padding:.6rem .8rem}
+    .tool{font-size:.95rem}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="glyph"></span>Squared</a>
+    <div class="nav-cta">
+      <a href="#how" class="btn btn-ghost">How it works</a>
+      <a href="#join" class="btn btn-primary">Join the waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>Coming soon · built with bookkeepers</span>
+      <h1 class="hero-title">Stop chasing clients for the answers your <span class="hl">books are missing</span>.</h1>
+      <p class="hero-sub">Squared turns every uncategorized transaction and missing receipt into a <strong>one-tap question</strong> your client answers from their phone — no login, no spreadsheet, no reminder you have to send yourself. Answers sync straight back to <strong>QuickBooks</strong> and <strong>Xero</strong>.</p>
+
+      <div class="signup" id="hero-signup">
+        <form class="capture" data-capture novalidate>
+          <input type="email" name="email" placeholder="you@yourfirm.com" aria-label="Work email" required />
+          <button class="btn btn-gold" type="submit">Get early access</button>
+        </form>
+        <div class="form-success" role="status">
+          <strong>You're on the list.</strong>&nbsp;I'll email you before launch — and I read every reply.
+        </div>
+        <p class="micro"><b>No spam.</b> Just an early invite. <span class="sep"></span> Free for your first clients while in beta.</p>
+      </div>
+    </div>
+
+    <!-- SIGNATURE: animated client magic-link card -->
+    <div class="demo-stage">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div class="demo-card" id="demo" aria-label="Preview of the client view: three questions resolving">
+        <div class="demo-head">
+          <span class="ava">M</span>
+          <span class="who"><b>3 quick questions</b><br><span>from your bookkeeper, Dana</span></span>
+          <span class="linkchip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+            magic link
+          </span>
+        </div>
+        <div class="demo-body">
+
+          <div class="q-row" data-row data-answer="Client lunch — Riverside pitch">
+            <div class="meta">
+              <span class="merchant">Sunrise Bistro</span>
+              <span class="amt mono">$84.20</span>
+              <span class="date mono">Mar 04</span>
+            </div>
+            <div class="ask">What was this expense for?</div>
+            <div class="state">
+              <span class="flag"><span class="pulse"></span>Needs you</span>
+              <span class="answer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Answered</span>
+            </div>
+          </div>
+
+          <div class="q-row" data-row data-answer="Annual Figma subscription">
+            <div class="meta">
+              <span class="merchant">FIGMA *MONTHLY</span>
+              <span class="amt mono">$144.00</span>
+              <span class="date mono">Mar 09</span>
+            </div>
+            <div class="ask">Software or a one-off — which?</div>
+            <div class="state">
+              <span class="flag"><span class="pulse"></span>Needs you</span>
+              <span class="answer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Answered</span>
+            </div>
+          </div>
+
+          <div class="q-row" data-row data-answer="Receipt attached ✓">
+            <div class="meta">
+              <span class="merchant">Home Depot</span>
+              <span class="amt mono">$312.78</span>
+              <span class="date mono">Mar 12</span>
+            </div>
+            <div class="ask">Can you snap the receipt?</div>
+            <div class="state">
+              <span class="flag"><span class="pulse"></span>Needs you</span>
+              <span class="answer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Attached</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="demo-foot">
+          <span class="qbo"><span class="pip"></span>QuickBooks</span>
+          <span class="sync-badge" id="sync">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+            All synced
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOL STRIP -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span>Works on top of the tools you already run:</span>
+    <div class="tools">
+      <span class="tool">QuickBooks Online</span>
+      <span class="tool">Xero</span>
+      <span class="tool">QuickBooks Desktop</span>
+      <span class="tool">CSV</span>
+    </div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<section class="band">
+  <div class="wrap">
+    <div class="lead reveal">
+      <span class="kicker">The monthly chase</span>
+      <h2 class="sec">You already know this loop. It's the worst part of the month.</h2>
+      <p class="sec-sub">Categorizing isn't the hard part. Getting straight answers out of clients is. Here's the same close, two ways.</p>
+    </div>
+
+    <div class="compare">
+      <div class="panel before reveal">
+        <h3>Today <span class="tag">The dreaded spreadsheet</span></h3>
+        <ul class="steps-list">
+          <li><span class="ic">1</span> Export uncategorized transactions to Excel</li>
+          <li><span class="ic">2</span> Re-format, paste into a shared Google Sheet</li>
+          <li><span class="ic">3</span> Email the client the link… and wait</li>
+          <li><span class="ic">4</span> They fill in <span class="muted-li">half the cells, then go quiet</span></li>
+          <li><span class="ic">5</span> Send the third reminder yourself</li>
+          <li><span class="ic">6</span> Re-key every answer back into QuickBooks</li>
+        </ul>
+        <div class="tally"><span>Per client, every month</span><span class="big">~2 hrs</span></div>
+      </div>
+
+      <div class="panel after reveal">
+        <h3>With Squared <span class="tag">One tap, synced</span></h3>
+        <ul class="steps-list">
+          <li><span class="ic">✓</span> Squared finds what's missing automatically</li>
+          <li><span class="ic">✓</span> Client gets one clean link — no login</li>
+          <li><span class="ic">✓</span> They answer from their phone in a tap</li>
+          <li><span class="ic">✓</span> Receipts upload from the same screen</li>
+          <li><span class="ic">✓</span> Polite reminders send <span class="muted-li">on their own</span></li>
+          <li><span class="ic">✓</span> Answers post straight back to the ledger</li>
+        </ul>
+        <div class="tally"><span>Per client, every month</span><span class="big">~5 min</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band" id="how" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="lead reveal">
+      <span class="kicker">How it works</span>
+      <h2 class="sec">Connect once. Then it runs itself.</h2>
+    </div>
+    <div class="how">
+      <div class="stepcard reveal">
+        <div class="num"></div>
+        <h3>Connect the ledger</h3>
+        <p>Link a client's QuickBooks or Xero in two clicks. Squared reads what's uncategorized, unpaid, or missing a receipt — no setup spreadsheet required.</p>
+        <div class="conn">→ secure, read-only until you approve writes</div>
+      </div>
+      <div class="stepcard reveal">
+        <div class="num"></div>
+        <h3>Squared asks the questions</h3>
+        <p>Each open item becomes a plain-English question. Your client gets one magic link — no password, no app to download — and answers from their phone.</p>
+        <div class="conn">→ reminders go out automatically</div>
+      </div>
+      <div class="stepcard reveal">
+        <div class="num"></div>
+        <h3>Answers sync back</h3>
+        <p>Categories, notes, and receipts post straight into the ledger. You review and approve. The dreaded re-keying step simply disappears.</p>
+        <div class="conn">→ you stay in control of every write</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="band">
+  <div class="wrap">
+    <div class="lead reveal">
+      <span class="kicker">Why bookkeepers want it</span>
+      <h2 class="sec">Built for the one job nobody made software for.</h2>
+    </div>
+    <div class="props">
+      <div class="prop reveal">
+        <div class="pic"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/><circle cx="20" cy="18" r="2"/></svg></div>
+        <h3>One link, no logins</h3>
+        <p>Clients hate portals and passwords. Squared sends a single secure link they can answer in under a minute — which is exactly why they actually answer.</p>
+      </div>
+      <div class="prop reveal">
+        <div class="pic"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8l7-5 7 5"/><path d="M5 8v8l7 5 7-5V8"/></svg></div>
+        <h3>One tool, not three</h3>
+        <p>Stop stitching together a categorization tool, a receipt app, and an email chain. Squared replaces the whole patchwork — and the stack of subscriptions with it.</p>
+      </div>
+      <div class="prop reveal">
+        <div class="pic"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M4 16l5-5 4 4 6-7"/></svg></div>
+        <h3>Made for cleanup too</h3>
+        <p>Catch-up jobs are where the hours hide. Squared handles months of backlog without punishing you with back-dated per-transaction fees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER NOTE -->
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="note reveal">
+      <p class="q">I'm building this <span class="gold">with</span> bookkeepers, not at them. If you'll spend 20 minutes telling me where the chase actually hurts, you'll help shape what gets built — and get it free while we're in beta.</p>
+      <p class="by">— Tell me you're in below, and I'll reach out personally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="join">
+  <div class="wrap">
+    <h2 class="display">Be first in line — and help shape it.</h2>
+    <p>Drop your email for an early invite. Or if you're a bookkeeper who's lived this pain, hit me up and let's talk.</p>
+    <div class="signup">
+      <form class="capture" data-capture novalidate>
+        <input type="email" name="email" placeholder="you@yourfirm.com" aria-label="Work email" required />
+        <button class="btn btn-gold" type="submit">Join the waitlist</button>
+      </form>
+      <div class="form-success" role="status">
+        <strong>You're on the list.</strong>&nbsp;Talk soon — watch your inbox.
+      </div>
+    </div>
+    <p class="or">Rather just chat? <a href="mailto:hello@squared.app?subject=I'm%20interested%20in%20Squared">Email me directly →</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <a class="brand" href="#top"><span class="glyph"></span>Squared</a>
+    <span>© 2026 Squared · The end of the email chase for bookkeepers.</span>
+    <a href="#join" style="font-weight:600;color:var(--ink)">Join the waitlist →</a>
+  </div>
+</footer>
+
+<script>
+  /* ====== CONFIG: paste your Formspree/Tally endpoint to collect real emails ======
+     Example: const FORM_ENDPOINT = "https://formspree.io/f/abcdwxyz";
+     Leave null to just show the success state (good for early sharing). */
+  const FORM_ENDPOINT = null;
+
+  /* ---- nav shadow on scroll ---- */
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+  /* ---- waitlist forms ---- */
+  document.querySelectorAll('[data-capture]').forEach(form => {
+    const success = form.parentElement.querySelector('.form-success');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = form.email.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        form.email.focus();
+        form.style.animation = 'pop .3s';
+        setTimeout(()=>form.style.animation='',300);
+        return;
+      }
+      if (FORM_ENDPOINT) {
+        try {
+          await fetch(FORM_ENDPOINT, {
+            method:'POST', headers:{'Accept':'application/json'},
+            body:new FormData(form)
+          });
+        } catch(_) { /* still show success so the visitor isn't blocked */ }
+      }
+      form.style.display = 'none';
+      if (success) success.classList.add('show');
+    });
+  });
+
+  /* ---- hero demo: resolve rows one by one, then sync ---- */
+  const demo = document.getElementById('demo');
+  const rows = [...document.querySelectorAll('[data-row]')];
+  const sync = document.getElementById('sync');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setAnswer(row){
+    const answer = row.querySelector('.answer');
+    const ask = row.querySelector('.ask');
+    if (row.dataset.answer && answer.textContent.trim() === 'Answered'){
+      ask.textContent = row.dataset.answer;
+    } else if (row.dataset.answer && answer.dataset.keepask !== 'true'){
+      // for receipt/software rows, swap to the client's reply text
+      ask.textContent = row.dataset.answer;
+    }
+    row.classList.add('resolved');
+  }
+
+  function runDemo(){
+    rows.forEach(r => { r.classList.remove('resolved'); });
+    sync.classList.remove('on');
+    if (reduce){ rows.forEach(setAnswer); sync.classList.add('on'); return; }
+    rows.forEach((row,i) => setTimeout(()=>setAnswer(row), 900 + i*1100));
+    setTimeout(()=> sync.classList.add('on'), 900 + rows.length*1100 + 300);
+    setTimeout(runDemo, 900 + rows.length*1100 + 3400); // loop
+  }
+
+  /* start when scrolled into view */
+  const demoSeen = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ runDemo(); demoSeen.disconnect(); }});
+  },{threshold:.4});
+  if (demo) demoSeen.observe(demo);
+
+  /* ---- scroll reveals ---- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
